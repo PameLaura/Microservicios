@@ -1,0 +1,4 @@
+com\ejemplo\msgateway\security\SesionController.class
+com\ejemplo\msgateway\security\IdentidadGateway.class
+com\ejemplo\msgateway\security\SeguridadConfig.class
+com\ejemplo\msgateway\Application.class

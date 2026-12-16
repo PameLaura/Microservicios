@@ -1,0 +1,21 @@
+server:
+  port: ${PORT:8086}
+spring:
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:7070}"
+  application:
+    name: ms-proveedores
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/db_proveedores}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true

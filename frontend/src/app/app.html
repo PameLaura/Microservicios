@@ -1,0 +1,43 @@
+<header><div class="brand">Importadora Tecno Perú</div><span>Gestión de compras y ventas</span></header>
+<main>
+  <nav aria-label="Servicios">
+    <button *ngFor="let s of secciones" [class.active]="actual === s" (click)="seleccionar(s)">{{ s.nombre }}</button>
+  </nav>
+  <section>
+    <div class="heading"><div><small>OPERACIONES</small><h1>{{ actual.nombre }}</h1></div>
+      <button (click)="error = ''; cargar()">Actualizar lista</button></div>
+    <p class="alert" *ngIf="error">{{ error }}</p>
+    <p class="success" *ngIf="mensaje">{{ mensaje }}</p>
+    <form (ngSubmit)="guardar()">
+      <h2>{{ editId !== null ? 'Editar registro' : actual.modo === 'stock' ? 'Ajustar stock' : 'Nuevo registro' }}</h2>
+      <div class="fields">
+        <label *ngFor="let c of actual.campos">{{ c.label }}
+          <select *ngIf="c.type === 'select'" [(ngModel)]="formulario[c.key]" [name]="c.key" required>
+            <option value="">Selecciona</option><option value="ENTRADA">ENTRADA</option><option value="SALIDA">SALIDA</option>
+          </select>
+          <input *ngIf="c.type !== 'select'" [type]="c.type" [step]="c.type === 'number' ? 'any' : null"
+            [(ngModel)]="formulario[c.key]" [name]="c.key" />
+        </label>
+      </div>
+      <div *ngIf="actual.modo === 'transaccion'" class="items">
+        <h3>Productos</h3>
+        <div class="item" *ngFor="let item of items; let i = index">
+          <label>ID producto<input type="number" min="1" required [(ngModel)]="item.productoId" [name]="'producto'+i" /></label>
+          <label>Cantidad<input type="number" min="1" required [(ngModel)]="item.cantidad" [name]="'cantidad'+i" /></label>
+          <button type="button" (click)="quitarItem(i)">Quitar</button>
+        </div>
+        <button type="button" (click)="agregarItem()">Añadir producto</button>
+      </div>
+      <div class="actions"><button class="primary" type="submit">Guardar</button>
+        <button type="button" (click)="limpiar()">Limpiar</button></div>
+    </form>
+    <h2>Registros</h2>
+    <p *ngIf="datos.length === 0">No hay registros disponibles.</p>
+    <article *ngFor="let row of datos">
+      <pre>{{ mostrar(row) }}</pre>
+      <div class="actions" *ngIf="actual.modo === 'crud'">
+        <button (click)="editar(row)">Editar</button><button (click)="eliminar(+row['id']!)">Eliminar</button>
+      </div>
+    </article>
+  </section>
+</main>

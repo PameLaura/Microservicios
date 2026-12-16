@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Importadora Tecno Perú",
+    "description": "Demostración local de compra y venta mediante Gateway. Ejecutar en orden. Crea registros en las bases del proyecto.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "productoId", "value": ""},
+    {"key": "proveedorId", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "01 Registrar producto",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/productos",
+        "body": {"mode": "raw", "raw": "{\"nombre\":\"Teclado importado\",\"descripcion\":\"Teclado USB\",\"precio\":80}", "options": {"raw": {"language": "json"}}}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('Producto creado', () => pm.response.to.have.status(201));",
+        "if (pm.response.code === 201) pm.collectionVariables.set('productoId', pm.response.json().id);",
+        "else pm.collectionVariables.unset('productoId');"
+      ]}}]
+    },
+    {
+      "name": "02 Registrar proveedor",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/proveedores",
+        "body": {"mode": "raw", "raw": "{\"nombre\":\"Proveedor de tecnología\",\"documento\":\"20999999999\"}", "options": {"raw": {"language": "json"}}}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('Proveedor creado', () => pm.response.to.have.status(201));",
+        "if (pm.response.code === 201) pm.collectionVariables.set('proveedorId', pm.response.json().id);",
+        "else pm.collectionVariables.unset('proveedorId');"
+      ]}}]
+    },
+    {
+      "name": "03 Compra de 5 unidades",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/compras",
+        "body": {"mode": "raw", "raw": "{\"proveedorId\":{{proveedorId}},\"items\":[{\"productoId\":{{productoId}},\"cantidad\":5}]}", "options": {"raw": {"language": "json"}}}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('Compra completada', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().estado).to.eql('COMPLETADA'); });"
+      ]}}]
+    },
+    {
+      "name": "04 Venta de 2 unidades",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/ventas",
+        "body": {"mode": "raw", "raw": "{\"cliente\":\"Cliente demo\",\"items\":[{\"productoId\":{{productoId}},\"cantidad\":2}]}", "options": {"raw": {"language": "json"}}}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('Venta completada', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().estado).to.eql('COMPLETADA'); });"
+      ]}}]
+    },
+    {
+      "name": "05 Consultar stock del producto",
+      "request": {"method": "GET", "url": "{{baseUrl}}/inventario/{{productoId}}"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('Stock final de la demo: 3', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().cantidad).to.eql(3); });"
+      ]}}]
+    },
+    {
+      "name": "06 Consultar movimientos de caja",
+      "request": {"method": "GET", "url": "{{baseUrl}}/caja"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('Caja responde', () => pm.response.to.have.status(200));"
+      ]}}]
+    }
+  ]
+}

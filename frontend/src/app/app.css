@@ -1,0 +1,20 @@
+header { background: #123047; color: white; padding: 22px 5%; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-size: 1.5rem; font-weight: 700; }
+main { max-width: 1150px; margin: 32px auto; padding: 0 20px; display: grid; grid-template-columns: 190px 1fr; gap: 30px; }
+nav, .fields, .actions { display: flex; gap: 10px; }
+nav { flex-direction: column; align-items: stretch; }
+button, input, select { font: inherit; border: 1px solid #c9d4dd; border-radius: 8px; padding: 10px 14px; }
+button { background: white; cursor: pointer; color: #17354c; }
+button.active, button.primary { background: #146b82; color: white; border-color: #146b82; }
+.heading, .item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+small { color: #146b82; letter-spacing: .1em; font-weight: 700; }
+h1 { margin: 4px 0 18px; font-size: 2.2rem; }
+form, article { background: white; border: 1px solid #d7e0e8; border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+.fields { flex-wrap: wrap; }
+label { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 110px; }
+.actions, .items { margin-top: 16px; }
+.item { margin: 12px 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.alert, .success { padding: 12px; border-radius: 8px; background: #ffe4e4; }
+.success { background: #dff4e6; }
+@media (max-width: 700px) { main { grid-template-columns: 1fr; } nav { flex-direction: row; flex-wrap: wrap; } }

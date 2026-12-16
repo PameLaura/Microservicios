@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8082}
+spring:
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:7070}"
+  application:
+    name: ms-inventario
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/db_inventario}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+spring.cloud.openfeign.circuitbreaker.enabled: true
+resilience4j.circuitbreaker.configs.default:
+  sliding-window-size: 10
+  minimum-number-of-calls: 5
+  failure-rate-threshold: 50
+  wait-duration-in-open-state: 10s
+  permitted-number-of-calls-in-half-open-state: 3
+
+resilience4j.timelimiter.configs.default.timeout-duration: 15s

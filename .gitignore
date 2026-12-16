@@ -1,0 +1,10 @@
+﻿node_modules/
+target/
+build/
+dist/
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.log
+.env

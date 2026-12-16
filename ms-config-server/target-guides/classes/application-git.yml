@@ -1,0 +1,10 @@
+spring:
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_GIT_URI}
+          default-label: ${CONFIG_GIT_BRANCH:main}
+          search-paths: config-data
+          username: ${CONFIG_GIT_USER:}
+          password: ${CONFIG_GIT_TOKEN:}

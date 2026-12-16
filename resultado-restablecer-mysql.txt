@@ -1,0 +1,1 @@
+Error: No se puede iniciar el servicio 'admin (admin)' debido al error siguiente: No se puede iniciar el servicio admin en el equipo '.'.

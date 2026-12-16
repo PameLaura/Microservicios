@@ -1,0 +1,9 @@
+﻿VerificaciÃ³n de bases locales 2026-12-16T12:50:31
+PostgreSQL db_catalogo.producto registros|max_id = 7|8
+PostgreSQL db_catalogo.categoria registros|max_id = 0|0
+PostgreSQL db_proveedores.proveedor registros|max_id = 5|5
+PostgreSQL db_inventario.stock registros|max_id = 4|4
+PostgreSQL db_caja.movimientocaja registros|max_id = 8|8
+Productos de prueba: 8|PRUEBA 20261216124055|10.00 / 5|PRUEBA INTERFAZ|15.00 / 4|PRUEBA 20261216093402|10.00
+MySQL db_compras.compra registros|max_id = 4	4
+MySQL db_ventas.venta registros|max_id = 4	4

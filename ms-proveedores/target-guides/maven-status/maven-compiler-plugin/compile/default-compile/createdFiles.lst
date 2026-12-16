@@ -1,0 +1,4 @@
+com\ejemplo\msproveedores\entity\Proveedor.class
+com\ejemplo\msproveedores\controller\ProveedorController.class
+com\ejemplo\msproveedores\Application.class
+com\ejemplo\msproveedores\repository\ProveedorRepository.class

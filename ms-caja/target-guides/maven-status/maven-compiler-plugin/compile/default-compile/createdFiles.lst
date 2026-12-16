@@ -1,0 +1,4 @@
+com\ejemplo\mscaja\entity\MovimientoCaja.class
+com\ejemplo\mscaja\repository\MovimientoCajaRepository.class
+com\ejemplo\mscaja\Application.class
+com\ejemplo\mscaja\controller\MovimientoCajaController.class

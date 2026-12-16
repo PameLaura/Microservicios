@@ -1,0 +1,15 @@
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\Application.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\CajaFallback.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\CajaFeign.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\CatalogoFallback.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\CatalogoFeign.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\ClienteServicios.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\InventarioFallback.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\InventarioFeign.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\ProveedoresFallback.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\config\ProveedoresFeign.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\controller\InventarioController.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\entity\MovimientoStock.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\entity\Stock.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\repository\MovimientoStockRepository.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-inventario\src\main\java\com\ejemplo\msinventario\repository\StockRepository.java

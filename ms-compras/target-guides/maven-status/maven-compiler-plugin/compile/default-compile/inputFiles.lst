@@ -1,0 +1,14 @@
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\Application.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\CajaFallback.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\CajaFeign.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\CatalogoFallback.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\CatalogoFeign.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\ClienteServicios.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\InventarioFallback.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\InventarioFeign.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\ProveedoresFallback.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\config\ProveedoresFeign.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\controller\CompraController.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\entity\Compra.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\entity\DetalleCompra.java
+C:\Users\deivi\OneDrive\Documentos\ChatGPT\trabajo de noe\proyectos\ms-compras\src\main\java\com\ejemplo\mscompras\repository\CompraRepository.java

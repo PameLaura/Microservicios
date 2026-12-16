@@ -1,0 +1,16 @@
+com\ejemplo\mscatalogo\controller\TiendaController.class
+com\ejemplo\mscatalogo\repository\ProductoRepository.class
+com\ejemplo\mscatalogo\controller\ProductoController.class
+com\ejemplo\mscatalogo\entity\ConfiguracionTienda.class
+com\ejemplo\mscatalogo\service\ProductoService.class
+com\ejemplo\mscatalogo\entity\Opinion.class
+com\ejemplo\mscatalogo\entity\Producto.class
+com\ejemplo\mscatalogo\controller\TiendaController$NuevaOpinion.class
+com\ejemplo\mscatalogo\repository\CategoriaRepository.class
+com\ejemplo\mscatalogo\repository\OpinionRepository.class
+com\ejemplo\mscatalogo\repository\ConfiguracionTiendaRepository.class
+com\ejemplo\mscatalogo\controller\CategoriaController.class
+com\ejemplo\mscatalogo\entity\Categoria.class
+com\ejemplo\mscatalogo\service\impl\ProductoServiceImpl.class
+com\ejemplo\mscatalogo\controller\TiendaController$Moderacion.class
+com\ejemplo\mscatalogo\MsCatalogoApplication.class

@@ -1,0 +1,2 @@
+﻿PID 21188 | Padre 1352 | C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe | --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.4\my.ini"
+PID 10948 | Padre 21188 | C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe | --defaults-file=C:\ProgramData\MySQL\MySQL Server 8.4\my.ini
