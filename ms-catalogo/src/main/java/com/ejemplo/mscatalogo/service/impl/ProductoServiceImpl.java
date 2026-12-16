@@ -87,7 +87,8 @@ public class ProductoServiceImpl implements ProductoService {
             producto.getVariantes() != null && producto.getVariantes().length() > 150 ||
             producto.getMaterial() != null && producto.getMaterial().length() > 150 ||
             producto.getFotoUrl() != null && (producto.getFotoUrl().length() > 1000 ||
-                !producto.getFotoUrl().isBlank() && !producto.getFotoUrl().startsWith("https://")))
+                !producto.getFotoUrl().isBlank() && !producto.getFotoUrl().startsWith("https://") &&
+                !producto.getFotoUrl().matches("/productos/fotos/[0-9a-f-]{36}")))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Datos adicionales inválidos");
         if (producto.getNombre() == null || producto.getNombre().isBlank()
                 || producto.getNombre().length() > 150) {

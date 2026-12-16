@@ -1,3 +1,4 @@
+com\ejemplo\mscatalogo\controller\FotoProductoController.class
 com\ejemplo\mscatalogo\controller\TiendaController.class
 com\ejemplo\mscatalogo\repository\ProductoRepository.class
 com\ejemplo\mscatalogo\controller\ProductoController.class
@@ -13,4 +14,6 @@ com\ejemplo\mscatalogo\controller\CategoriaController.class
 com\ejemplo\mscatalogo\entity\Categoria.class
 com\ejemplo\mscatalogo\service\impl\ProductoServiceImpl.class
 com\ejemplo\mscatalogo\controller\TiendaController$Moderacion.class
+com\ejemplo\mscatalogo\entity\FotoProducto.class
 com\ejemplo\mscatalogo\MsCatalogoApplication.class
+com\ejemplo\mscatalogo\repository\FotoProductoRepository.class

@@ -1,0 +1,4 @@
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false

@@ -75,7 +75,7 @@ try {
         } else { Remove-Item Env:DB_USER,Env:DB_PASSWORD -ErrorAction SilentlyContinue }
         $salida = Join-Path $PSScriptRoot "$($s.Nombre)/tienda-$($s.Puerto).log"
         $errores = Join-Path $PSScriptRoot "$($s.Nombre)/tienda-$($s.Puerto)-error.log"
-        Start-Process java -ArgumentList @('-jar', ('"' + $s.Jar + '"')) -WorkingDirectory (Join-Path $PSScriptRoot $s.Nombre) -WindowStyle Hidden -RedirectStandardOutput $salida -RedirectStandardError $errores
+        Start-Process java -ArgumentList @('-Deureka.instance.hostname=localhost','-Deureka.instance.prefer-ip-address=false','-jar', ('"' + $s.Jar + '"')) -WorkingDirectory (Join-Path $PSScriptRoot $s.Nombre) -WindowStyle Hidden -RedirectStandardOutput $salida -RedirectStandardError $errores
         for ($i=0; $i -lt 60 -and !(Puerto-Activo $s.Puerto); $i++) { Start-Sleep 2 }
         if (!(Puerto-Activo $s.Puerto)) { throw "No inició $($s.Nombre). Revisa $salida" }
     }

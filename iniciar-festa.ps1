@@ -41,8 +41,8 @@ try {
     $servicios = @(
         @{N='ms-config-server'; P=7070; F='target-guides'; U=''},
         @{N='ms-eureka-server'; P=8761; F='target'; U=''},
-        @{N='ms-catalogo'; P=8081; F='target-tienda'; U='postgres'},
-        @{N='ms-catalogo'; P=8087; F='target-tienda'; U='postgres'},
+        @{N='ms-catalogo'; P=8081; F='target-fotos'; U='postgres'},
+        @{N='ms-catalogo'; P=8087; F='target-fotos'; U='postgres'},
         @{N='ms-proveedores'; P=8086; F='target-guides'; U='postgres'},
         @{N='ms-inventario'; P=8082; F='target-tienda'; U='postgres'},
         @{N='ms-caja'; P=8085; F='target-guides'; U='postgres'},
@@ -65,7 +65,7 @@ try {
             $env:DB_PASSWORD = if ($s.U -eq 'root') { $my } else { $pg }
         } else { Remove-Item Env:DB_USER,Env:DB_PASSWORD -ErrorAction SilentlyContinue }
         $dir = Join-Path $PSScriptRoot $s.N
-        $proc = Start-Process java -ArgumentList @('-jar',('"' + $s.Jar + '"')) -WorkingDirectory $dir -WindowStyle Hidden -RedirectStandardOutput "$dir/inicio-festa-$($s.P).log" -RedirectStandardError "$dir/inicio-festa-$($s.P)-error.log" -PassThru
+        $proc = Start-Process java -ArgumentList @('-Deureka.instance.hostname=localhost','-Deureka.instance.prefer-ip-address=false','-jar',('"' + $s.Jar + '"')) -WorkingDirectory $dir -WindowStyle Hidden -RedirectStandardOutput "$dir/inicio-festa-$($s.P).log" -RedirectStandardError "$dir/inicio-festa-$($s.P)-error.log" -PassThru
         $limite = (Get-Date).AddMinutes(5)
         while (!(Puerto-Activo $s.P)) {
             if ($proc.HasExited -or (Get-Date) -gt $limite) { throw "No inició $($s.N). Revisa inicio-festa-$($s.P).log en $dir" }

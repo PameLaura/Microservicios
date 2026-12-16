@@ -79,7 +79,7 @@
 		</dependencies>
 	</dependencyManagement>
 
-	<build><directory>target-tienda</directory>
+	<build><directory>target-fotos</directory>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
