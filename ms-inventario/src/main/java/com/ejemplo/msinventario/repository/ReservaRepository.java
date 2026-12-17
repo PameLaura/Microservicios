@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
 public interface ReservaRepository extends JpaRepository<Reserva, String> {
+    boolean existsByProductoIdAndEstado(Long productoId, String estado);
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select r from Reserva r where r.token = :token")
     Optional<Reserva> bloquear(@Param("token") String token);

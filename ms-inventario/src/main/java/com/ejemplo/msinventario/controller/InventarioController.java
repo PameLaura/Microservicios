@@ -16,8 +16,10 @@ public class InventarioController {
     private final StockRepository repository;
     private final MovimientoStockRepository movimientos;
     private final ClienteServicios http;
-    public InventarioController(StockRepository repository, MovimientoStockRepository movimientos, ClienteServicios http) {
-        this.repository = repository; this.movimientos = movimientos; this.http = http;
+    private final com.ejemplo.msinventario.repository.ReservaRepository reservas;
+    public InventarioController(StockRepository repository, MovimientoStockRepository movimientos, ClienteServicios http,
+            com.ejemplo.msinventario.repository.ReservaRepository reservas) {
+        this.repository = repository; this.movimientos = movimientos; this.http = http; this.reservas = reservas;
     }
     public record Ajuste(Long productoId, Integer cantidad, String tipo) {}
     @GetMapping public List<Stock> listar() { return repository.findAll(); }
@@ -29,6 +31,29 @@ public class InventarioController {
     @GetMapping("/{productoId}") public Stock buscar(@PathVariable Long productoId) {
         return repository.findAll().stream().filter(s -> s.getProductoId().equals(productoId)).findFirst()
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+    @DeleteMapping("/{productoId}") @ResponseStatus(HttpStatus.NO_CONTENT) @Transactional
+    public void eliminar(@PathVariable Long productoId) {
+        Stock fila = repository.bloquear(productoId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (fila.getCantidad() != 0 || reservas.existsByProductoIdAndEstado(productoId, "ACTIVA"))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Solo se puede eliminar stock en cero y sin reservas activas");
+        repository.delete(fila);
+    }
+    public record CantidadObjetivo(Integer cantidad) {}
+    @PutMapping("/{productoId}") @Transactional
+    public Stock establecer(@PathVariable Long productoId, @RequestBody CantidadObjetivo objetivo) {
+        if (objetivo.cantidad() == null || objetivo.cantidad() < 0)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cantidad inválida");
+        http.get("ms-catalogo", "/productos/" + productoId, Void.class);
+        Stock fila = repository.bloquear(productoId).orElseGet(() -> {
+            Stock nuevo = new Stock(); nuevo.setProductoId(productoId); nuevo.setCantidad(0); return nuevo;
+        });
+        int diferencia = objetivo.cantidad() - fila.getCantidad();
+        fila.setCantidad(objetivo.cantidad());
+        Stock guardado = repository.save(fila);
+        if (diferencia != 0) movimientos.save(new MovimientoStock(productoId, Math.abs(diferencia),
+            diferencia > 0 ? "ENTRADA" : "SALIDA"));
+        return guardado;
     }
     @PostMapping("/ajustes") @Transactional public Stock ajustar(@RequestBody Ajuste a) {
         if (a.productoId() == null || a.cantidad() == null || a.cantidad() <= 0 ||

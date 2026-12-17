@@ -19,6 +19,13 @@ public class Venta {
     private String entrega;
     private String direccion;
     private String telefono;
+    private String nombreContacto;
+    private String correo;
+    private String departamento;
+    private String provincia;
+    private String distrito;
+    private String referenciaEntrega;
+    @Column(length = 500) private String nota;
     private String estadoPedido;
     private String transportista;
     private String guia;

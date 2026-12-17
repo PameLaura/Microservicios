@@ -18,7 +18,14 @@ import org.springframework.web.server.ResponseStatusException;
 public class VentaController {
     public record Item(Long productoId, Integer cantidad, String reservaToken) {}
     public record Solicitud(String cliente, List<Item> items, String medioPago, String entrega,
-                            String direccion, String telefono, String cupon) {}
+                              String direccion, String telefono, String cupon,
+                              String nombreContacto, String correo, String departamento,
+                              String provincia, String distrito, String referenciaEntrega, String nota) {
+        public Solicitud conCliente(String usuario) {
+            return new Solicitud(usuario, items, medioPago, entrega, direccion, telefono, cupon,
+                nombreContacto, correo, departamento, provincia, distrito, referenciaEntrega, nota);
+        }
+    }
     public record Producto(Long id, String nombre, String descripcion, BigDecimal precio) {}
     public record Ajuste(Long productoId, Integer cantidad, String tipo) {}
     public record Caja(String tipo, BigDecimal monto, String referencia) {}
@@ -67,8 +74,7 @@ public class VentaController {
         if (solicitud.items() == null || solicitud.items().stream().anyMatch(
                 i -> i == null || i.reservaToken() == null || i.reservaToken().isBlank()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Se requiere una reserva por producto");
-        return procesar(new Solicitud(usuario, solicitud.items(), solicitud.medioPago(), solicitud.entrega(),
-            solicitud.direccion(), solicitud.telefono(), solicitud.cupon()), true);
+        return procesar(solicitud.conCliente(usuario), true);
     }
 
     @PostMapping("/invitado") @ResponseStatus(HttpStatus.CREATED)
@@ -85,6 +91,17 @@ public class VentaController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Se requieren productos");
         if (solicitud.cliente() == null || solicitud.cliente().isBlank())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cliente requerido");
+        if (reservado) {
+            String correo = solicitud.correo();
+            if (correo != null && (!correo.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+") || correo.length() > 254))
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Correo inválido");
+            for (String campo : new String[]{solicitud.nombreContacto(), solicitud.departamento(),
+                    solicitud.provincia(), solicitud.distrito(), solicitud.referenciaEntrega()})
+                if (campo != null && campo.length() > 200)
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Datos de entrega demasiado largos");
+            if (solicitud.nota() != null && solicitud.nota().length() > 500)
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nota demasiado larga");
+        }
         if (solicitud.medioPago() != null && !List.of("EFECTIVO","YAPE","PLIN","TRANSFERENCIA","TARJETA_DEMO").contains(solicitud.medioPago()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Medio de pago inválido");
         var detalles = new ArrayList<DetalleVenta>();
@@ -129,6 +146,11 @@ public class VentaController {
         if (reservado) {
             operacion.setEntrega(solicitud.entrega() == null ? "RECOJO" : solicitud.entrega());
             operacion.setDireccion(solicitud.direccion()); operacion.setTelefono(solicitud.telefono());
+            operacion.setNombreContacto(solicitud.nombreContacto());
+            operacion.setCorreo(solicitud.correo());
+            operacion.setDepartamento(solicitud.departamento()); operacion.setProvincia(solicitud.provincia());
+            operacion.setDistrito(solicitud.distrito()); operacion.setReferenciaEntrega(solicitud.referenciaEntrega());
+            operacion.setNota(solicitud.nota());
             operacion.setCupon(solicitud.cupon()); operacion.setDescuento(descuento);
             operacion.setCostoEnvio(envio); operacion.setEstadoPedido("REGISTRADO");
         }

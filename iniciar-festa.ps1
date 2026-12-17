@@ -44,7 +44,7 @@ try {
         @{N='ms-catalogo'; P=8081; F='target-fotos'; U='postgres'},
         @{N='ms-catalogo'; P=8087; F='target-fotos'; U='postgres'},
         @{N='ms-proveedores'; P=8086; F='target-guides'; U='postgres'},
-        @{N='ms-inventario'; P=8082; F='target-tienda'; U='postgres'},
+        @{N='ms-inventario'; P=8082; F='target-inventario-crud'; U='postgres'},
         @{N='ms-caja'; P=8085; F='target-guides'; U='postgres'},
         @{N='ms-compras'; P=8083; F='target-vistas'; U='root'},
         @{N='ms-ventas'; P=8084; F='target-invitado'; U='root'},
